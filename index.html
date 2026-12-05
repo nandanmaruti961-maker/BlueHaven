@@ -1,71 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlueHaven</title>
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #101522;
-  color: white;
-  font-family: Arial, sans-serif;
-  padding: 20px;
+ margin:0;
+ height:100vh;
+ background:#101827;
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ flex-direction:column;
 }
-.card {
-  width: 100%;
-  max-width: 380px;
-  padding: 30px 22px;
-  border-radius: 22px;
-  background: #1d2637;
-  text-align: center;
+header {
+ padding:20px;
+ background:#1b2940;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #34445d;
 }
-h1 { color: #a9c8ff; }
-p { color: #b9c3d5; }
+header h2 {margin:0;color:#a9caff;}
+#status {font-size:12px;color:#a9caff;}
+#messages {
+ flex:1;
+ overflow-y:auto;
+ padding:18px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.msg {
+ max-width:80%;
+ padding:12px 15px;
+ border-radius:16px;
+ background:#263750;
+ overflow-wrap:anywhere;
+}
+.mine {
+ align-self:flex-end;
+ background:#376da8;
+}
+.who {font-size:11px;color:#c4d7f0;margin-bottom:5px;}
+footer {
+ padding:14px;
+ display:flex;
+ gap:9px;
+ background:#1b2940;
+}
 input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #52617b;
-  border-radius: 12px;
-  background: #101522;
-  color: white;
-  font-size: 16px;
-  margin: 18px 0;
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border:1px solid #536782;
+ border-radius:25px;
+ background:#101827;
+ color:white;
+ font-size:15px;
 }
 button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 12px;
-  background: #8bb5ff;
-  color: #101522;
-  font-size: 16px;
-  font-weight: bold;
-}
-#notice {
-  font-size: 13px;
-  margin-top: 18px;
+ border:0;
+ border-radius:25px;
+ padding:0 19px;
+ background:#a9caff;
+ color:#101827;
+ font-weight:bold;
 }
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>BlueHaven ✨</h1>
-  <p>A quiet little space for meaningful conversations.</p>
-  <input id="code" type="password"
-    placeholder="Enter your secret code">
-  <button onclick="enterRoom()">Continue ♡</button>
-  <p id="notice"></p>
-</div>
+<header>
+ <h2>BlueHaven 💙</h2>
+ <span id="status">Chat preview</span>
+</header>
+
+<main id="messages">
+ <div class="msg">
+  <div class="who">BlueHaven</div>
+  Welcome! This is your chat space. 💙
+ </div>
+</main>
+
+<footer>
+ <input id="message" placeholder="Type a message..." maxlength="1000">
+ <button id="send">Send</button>
+</footer>
+
 <script>
-function enterRoom() {
-  document.getElementById("notice").textContent =
-    "Your private chat will be ready soon. 💙";
+const input = document.getElementById("message");
+const messages = document.getElementById("messages");
+
+function sendMessage() {
+ const value = input.value.trim();
+ if (!value) return;
+
+ const bubble = document.createElement("div");
+ bubble.className = "msg mine";
+
+ const who = document.createElement("div");
+ who.className = "who";
+ who.textContent = "You";
+
+ const content = document.createElement("div");
+ content.textContent = value;
+
+ bubble.append(who, content);
+ messages.appendChild(bubble);
+ messages.scrollTop = messages.scrollHeight;
+ input.value = "";
 }
+
+document.getElementById("send").onclick = sendMessage;
+input.addEventListener("keydown", e => {
+ if (e.key === "Enter") sendMessage();
+});
 </script>
 </body>
 </html>
+
