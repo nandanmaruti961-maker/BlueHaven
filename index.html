@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlueHaven</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 22px;
+  border-radius: 22px;
+  background: #1d2637;
+  text-align: center;
+}
+h1 { color: #a9c8ff; }
+p { color: #b9c3d5; }
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #52617b;
+  border-radius: 12px;
+  background: #101522;
+  color: white;
+  font-size: 16px;
+  margin: 18px 0;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #8bb5ff;
+  color: #101522;
+  font-size: 16px;
+  font-weight: bold;
+}
+#notice {
+  font-size: 13px;
+  margin-top: 18px;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>BlueHaven ✨</h1>
+  <p>A quiet little space for meaningful conversations.</p>
+  <input id="code" type="password"
+    placeholder="Enter your secret code">
+  <button onclick="enterRoom()">Continue ♡</button>
+  <p id="notice"></p>
+</div>
+<script>
+function enterRoom() {
+  document.getElementById("notice").textContent =
+    "Your private chat will be ready soon. 💙";
+}
+</script>
+</body>
+</html>
